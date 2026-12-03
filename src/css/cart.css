@@ -1,0 +1,162 @@
+.cart {
+  padding: 4rem 0;
+}
+
+.cart h1 {
+  text-align: center;
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  margin-bottom: 3rem;
+}
+
+.cart-content {
+  display: flex;
+  gap: clamp(2rem, 6vw, 10rem);
+  align-items: flex-start;
+}
+
+.cart-list {
+  flex: 1.35;
+  border: 2px solid #63636322;
+  border-radius: 10px;
+  padding: 0 1rem;
+  max-height: 50rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.order-summary {
+  flex: 1;
+  min-width: 0;
+}
+
+.total {
+  text-align: right;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 1rem 0;
+}
+
+.message-cart {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  color: #707070;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.order-information {
+  border-top: 2px solid #959595;
+  border-bottom: 2px solid #959595;
+  padding-top: 0.5rem;
+  padding-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.order-information p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.1rem;
+}
+
+.order-information p .amount {
+  font-weight: 600;
+}
+
+.order-summary .total-cart {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+.apply-container {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.apply-container input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #434343;
+  padding: 1rem;
+}
+
+.apply-container input::placeholder {
+  text-align: center;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.show-message {
+  display: block;
+  text-align: center;
+  padding: 1rem;
+  border: 2px solid #7f7f7f;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+}
+
+.success {
+  background: #f0fdf4;
+  border: 2px solid #bbf7d0;
+  color: #166534;
+  font-weight: 500;
+}
+
+.full-width {
+  width: 100%;
+  text-align: center;
+  font-size: 1.1rem;
+  letter-spacing: 0.6px;
+  margin-bottom: 4rem;
+}
+
+.font-size-big {
+  font-size: 1.1rem;
+}
+
+.aditional-information {
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.aditional-information span {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .cart-content {
+    flex-direction: column;
+  }
+
+  .order-summary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .cart {
+    padding-top: 2.5rem;
+  }
+
+  .apply-container {
+    flex-direction: column;
+  }
+
+  .cart-list {
+    padding-inline: 0.5rem;
+  }
+}

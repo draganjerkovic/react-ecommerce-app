@@ -1,0 +1,95 @@
+.bottom-line {
+  border-bottom: 1px solid rgba(17, 17, 17, 0.18);
+  display: flex;
+  gap: 2rem;
+  align-items: stretch;
+  padding: 4rem 0 2rem;
+}
+
+.image-warpper {
+  position: relative;
+  flex: 1;
+  min-height: 26rem;
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+
+.image-warpper img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-us-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.description {
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  letter-spacing: 0.03rem;
+  text-align: justify;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+  color: rgba(17, 17, 17, 0.8);
+}
+
+.btn {
+  text-align: right;
+}
+
+.team-container {
+  padding: 2.5rem 0 4rem;
+}
+
+.team-container h2 {
+  font-size: clamp(1.7rem, 2vw, 2.2rem);
+  margin-bottom: 2rem;
+}
+
+.cart-team-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .bottom-line {
+    flex-direction: column;
+    padding-top: 3rem;
+  }
+
+  .image-warpper {
+    min-height: 22rem;
+  }
+
+  .btn {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .bottom-line {
+    gap: 1.4rem;
+    padding-top: 2.5rem;
+  }
+
+  .image-warpper {
+    min-height: 18rem;
+  }
+
+  .team-container {
+    padding-top: 1.5rem;
+  }
+
+  .cart-team-container {
+    justify-content: center;
+  }
+}

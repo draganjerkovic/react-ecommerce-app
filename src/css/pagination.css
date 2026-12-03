@@ -1,0 +1,33 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+  gap: 1rem;
+}
+
+.pagination-button,
+.number {
+  padding: 0.5rem 1rem;
+  border: 2px solid #adadadf7;
+  border-radius: 10px;
+}
+
+.pagination-button {
+  letter-spacing: 0.07rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.pagination-button:hover,
+.active {
+  border: 2px solid #111;
+  background-color: #111;
+  color: #fff;
+}
+
+@media (max-width: 450px) {
+  .pagination-button,
+  .number {
+    padding: 0.2rem 0.6rem;
+  }
+}

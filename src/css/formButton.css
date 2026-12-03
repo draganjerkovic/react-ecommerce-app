@@ -1,0 +1,21 @@
+.form-button {
+  background-color: #111;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  border: none;
+  color: #fff;
+  border: 1px solid transparent;
+  transition: all 0.3s;
+}
+
+.form-button:enabled:hover {
+  border: 1px solid #111;
+  background-color: transparent;
+  color: #111;
+}
+
+.form-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

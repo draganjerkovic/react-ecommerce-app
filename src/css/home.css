@@ -1,0 +1,200 @@
+.hero {
+  padding: 3rem 0 1rem;
+  background-color: #fbf1e9;
+}
+
+.hero-row-1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 10rem);
+}
+
+.hero-column-1 {
+  flex: 1.2;
+}
+
+.hero-column-2 {
+  flex: 0 0 33%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-column-2 img {
+  width: min(100%, 420px);
+  height: auto;
+}
+
+.hero-title {
+  margin-top: 2rem;
+  font-size: clamp(2.3rem, 4vw, 4rem);
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.04em;
+}
+
+.hero-description {
+  max-width: 42rem;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: rgba(29, 29, 29, 0.8);
+}
+
+.hero-row-2 {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  width: min(20%, 170px);
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(0.15);
+}
+
+.arrivals {
+  padding: 3rem 0;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 2.2vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.arrivals-cards {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.arrival-card {
+  display: flex;
+  flex: 1 1 16rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.arrival-card img {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  object-fit: cover;
+}
+
+.images {
+  display: flex;
+  width: 100%;
+}
+
+.images img {
+  width: 50%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.call-to-action {
+  background-color: #e4d7cd;
+  padding: 1rem 0;
+}
+
+.call {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.discount {
+  color: #ff1115;
+  font-size: clamp(1.5rem, 2vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (max-width: 900px) {
+  .hero-row-1 {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .hero-column-2 {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .hero-column-2 img {
+    max-width: 260px;
+  }
+
+  .call {
+    align-items: flex-start;
+  }
+
+  .section-title {
+    text-align: center;
+  }
+}
+
+@media (max-width: 850px) {
+  .arrivals-cards {
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 2rem;
+  }
+
+  .hero-row-2 {
+    justify-content: center;
+    gap: 1rem 2rem;
+  }
+
+  .brand {
+    width: 40%;
+    min-width: 7rem;
+  }
+
+  .arrivals-cards {
+    flex-direction: column;
+  }
+
+  .arrival-card {
+    width: 100%;
+  }
+
+  .images {
+    flex-direction: column;
+  }
+
+  .images img {
+    width: 100%;
+  }
+
+  .call-to-action {
+    padding: 1.2rem 0;
+  }
+
+  .call {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .discount {
+    font-size: 1.4rem;
+  }
+}

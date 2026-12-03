@@ -1,0 +1,16 @@
+.button:link,
+.button:visited {
+  display: inline-block;
+  background-color: black;
+  border-radius: 10px;
+  color: #ffff;
+  padding: 0.8rem 3rem;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.button:hover,
+.button:active {
+  background-color: rgb(50, 50, 50);
+}

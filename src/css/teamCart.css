@@ -1,0 +1,34 @@
+.team-card {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+}
+
+.image-warp img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.team-info {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 1rem;
+}
+
+.name {
+  font-size: 1.4rem;
+}
+
+.position {
+  font-size: 1.2rem;
+  letter-spacing: 0.1rem;
+  color: rgb(80, 80, 80);
+}
+
+.team-card .button {
+  width: 40%;
+  align-self: center;
+  margin-top: auto;
+}

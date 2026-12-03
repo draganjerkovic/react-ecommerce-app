@@ -1,0 +1,596 @@
+openapi: 3.0.3
+info:
+  title: eSHOP Multi-tenant API
+  version: 1.0.0
+  description: |
+    PHP 7 + SQLite API for frontend course attendees.
+    Every storefront request is tenant-scoped by `X-API-Key`.
+    The value of `X-API-Key` is the tenant `apiKey` returned by tenant onboarding
+    (`POST /api/tenants/self-register` or `POST /api/admin/tenants`).
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: System
+    description: Service metadata and health.
+  - name: Tenants
+    description: Tenant onboarding and administration.
+  - name: Categories
+    description: Product category management (tenant scoped).
+  - name: Products
+    description: Product catalog management (tenant scoped).
+  - name: Users
+    description: User management (tenant scoped).
+  - name: Auth
+    description: Tenant user authentication.
+  - name: Carts
+    description: Cart management (tenant scoped).
+paths:
+  /health:
+    get:
+      summary: Health check
+      tags: [System]
+      responses:
+        '200':
+          description: Service is healthy
+  /api/tenants/self-register:
+    post:
+      summary: Self-register tenant
+      tags: [Tenants]
+      security:
+        - SelfRegisterKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTenantRequest'
+      responses:
+        '201':
+          description: Tenant created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+  /api/admin/tenants:
+    get:
+      summary: List tenants (admin)
+      tags: [Tenants]
+      security:
+        - AdminKeyAuth: []
+      responses:
+        '200':
+          description: Tenant list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tenant'
+    post:
+      summary: Create tenant (admin)
+      tags: [Tenants]
+      security:
+        - AdminKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTenantRequest'
+      responses:
+        '201':
+          description: Tenant created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+  /api/categories:
+    parameters:
+      - $ref: '#/components/parameters/TenantApiKeyHeader'
+    get:
+      summary: List categories
+      tags: [Categories]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Categories list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+    post:
+      summary: Create category
+      tags: [Categories]
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCategoryRequest'
+      responses:
+        '201':
+          description: Category created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+  /api/categories/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+      - $ref: '#/components/parameters/TenantApiKeyHeader'
+    get:
+      summary: Get category by id
+      tags: [Categories]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Category
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+    put:
+      summary: Update category by id
+      tags: [Categories]
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCategoryRequest'
+      responses:
+        '200':
+          description: Category updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+    delete:
+      summary: Delete category by id
+      tags: [Categories]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Category deleted
+  /api/products:
+    parameters:
+      - $ref: '#/components/parameters/TenantApiKeyHeader'
+    get:
+      summary: Get all products
+      tags: [Products]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Products list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+    post:
+      summary: Add product
+      tags: [Products]
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProductRequest'
+      responses:
+        '201':
+          description: Product created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+  /api/products/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+      - $ref: '#/components/parameters/TenantApiKeyHeader'
+    get:
+      summary: Get product by id
+      tags: [Products]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Product details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+    put:
+      summary: Update product by id
+      tags: [Products]
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProductRequest'
+      responses:
+        '200':
+          description: Product updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+    delete:
+      summary: Delete product by id
+      tags: [Products]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Product deleted
+  /api/users:
+    parameters:
+      - $ref: '#/components/parameters/TenantApiKeyHeader'
+    get:
+      summary: Get all users
+      tags: [Users]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Users list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+    post:
+      summary: Add user
+      tags: [Users]
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserRequest'
+      responses:
+        '201':
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+  /api/users/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+      - $ref: '#/components/parameters/TenantApiKeyHeader'
+    get:
+      summary: Get user by id
+      tags: [Users]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: User details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+    put:
+      summary: Update user by id
+      tags: [Users]
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserRequest'
+      responses:
+        '200':
+          description: User updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+    delete:
+      summary: Delete user by id
+      tags: [Users]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: User deleted
+  /api/auth/login:
+    parameters:
+      - $ref: '#/components/parameters/TenantApiKeyHeader'
+    post:
+      summary: Login tenant user
+      tags: [Auth]
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Auth token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+  /api/carts:
+    parameters:
+      - $ref: '#/components/parameters/TenantApiKeyHeader'
+    get:
+      summary: Get all carts
+      tags: [Carts]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Cart list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Cart'
+    post:
+      summary: Add cart
+      tags: [Carts]
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCartRequest'
+      responses:
+        '201':
+          description: Cart created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+  /api/carts/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+      - $ref: '#/components/parameters/TenantApiKeyHeader'
+    get:
+      summary: Get cart by id
+      tags: [Carts]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Cart details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+    put:
+      summary: Update cart by id
+      tags: [Carts]
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCartRequest'
+      responses:
+        '200':
+          description: Cart updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+    delete:
+      summary: Delete cart by id
+      tags: [Carts]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Cart deleted
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: Tenant selector. Use the tenant `apiKey` returned during tenant onboarding.
+    AdminKeyAuth:
+      type: apiKey
+      in: header
+      name: X-Admin-Key
+    SelfRegisterKeyAuth:
+      type: apiKey
+      in: header
+      name: X-Self-Register-Key
+  parameters:
+    TenantApiKeyHeader:
+      name: X-API-Key
+      in: header
+      required: true
+      description: Tenant API key that determines which tenant owns all created/read records.
+      schema:
+        type: string
+  schemas:
+    Tenant:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        seedPreset:
+          type: string
+        apiKey:
+          type: string
+    CreateTenantRequest:
+      type: object
+      required: [name, email, seedPreset]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        seedPreset:
+          type: string
+          enum: [clothing, pc-parts, white-goods, mobile-phones]
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+    CreateCategoryRequest:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        slug:
+          type: string
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        price:
+          type: number
+        description:
+          type: string
+        category:
+          type: string
+        image:
+          type: string
+    CreateProductRequest:
+      type: object
+      required: [title, price]
+      properties:
+        title:
+          type: string
+        price:
+          type: number
+        description:
+          type: string
+        image:
+          type: string
+        category:
+          type: string
+        categoryId:
+          type: integer
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        email:
+          type: string
+    CreateUserRequest:
+      type: object
+      required: [username, email, password]
+      properties:
+        username:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+    ProductInCart:
+      allOf:
+        - $ref: '#/components/schemas/Product'
+        - type: object
+          properties:
+            quantity:
+              type: integer
+    Cart:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductInCart'
+    CreateCartRequest:
+      type: object
+      required: [userId]
+      properties:
+        userId:
+          type: integer
+        products:
+          type: array
+          items:
+            type: object
+            required: [id]
+            properties:
+              id:
+                type: integer
+              quantity:
+                type: integer
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+    LoginResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        expiresAt:
+          type: string
+          format: date-time
