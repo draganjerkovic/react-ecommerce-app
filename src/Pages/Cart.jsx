@@ -13,8 +13,6 @@ function Cart() {
   const [showMessage, setShowMessage] = useState(false);
   const promoCodes = ["PROMO10", "PROMO20"];
 
-  console.log(subtotal);
-
   useEffect(() => {
     setTotal(subtotal - discount);
   }, [discount, cart]);
@@ -28,7 +26,6 @@ function Cart() {
       .value.trim()
       .toUpperCase();
 
-    console.log(typeof promoInput);
     const promo = promoCodes.find((item) => item === promoInput);
 
     if (promo) {

@@ -11,7 +11,6 @@ function Product() {
   const [selectedColor, setSelectedColor] = useState("white");
   const [selectSize, setSelectedSize] = useState("S");
   const { selectedProduct } = useContext(SelectedProductContext);
-  console.log(selectedProduct);
 
   function onHandleColor(color) {
     setSelectedColor(color);

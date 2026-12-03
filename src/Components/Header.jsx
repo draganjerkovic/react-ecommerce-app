@@ -7,7 +7,6 @@ function Header() {
 
   function onMenu() {
     setMenuOpen(!menuOpen);
-    console.log(menuOpen);
   }
 
   return (
@@ -34,7 +33,11 @@ function Header() {
 
         <div className="mobile-nav-icons">
           <Link to="/cart" aria-label="Cart">
-            <img className="nav-icon" src="/images/shopping-cart.png" alt="Cart" />
+            <img
+              className="nav-icon"
+              src="/images/shopping-cart.png"
+              alt="Cart"
+            />
           </Link>
           <Link to="/login" aria-label="Login">
             <img className="nav-icon" src="/images/user.png" alt="Login" />
@@ -48,7 +51,11 @@ function Header() {
 
       <div className="nav-icons">
         <Link to="/cart" aria-label="Cart">
-          <img className="nav-icon" src="/images/shopping-cart.png" alt="Cart" />
+          <img
+            className="nav-icon"
+            src="/images/shopping-cart.png"
+            alt="Cart"
+          />
         </Link>
         <Link to="/login" aria-label="Login">
           <img className="nav-icon" src="/images/user.png" alt="Login" />

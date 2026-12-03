@@ -29,7 +29,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL shown in the terminal. On case-sensitive systems, change `/src/main.jsx` to `/src/Main.jsx` in `index.html` to match the entry filename.
+Open the local URL shown in the terminal.
 
 The product catalog, registration, sign-in, and checkout require access to the Advanzia eSHOP API. Requests are handled in [`src/Clients/apiClient.js`](src/Clients/apiClient.js). The API specification is available in [`src/Pages/openapi.yaml`](src/Pages/openapi.yaml).
 
